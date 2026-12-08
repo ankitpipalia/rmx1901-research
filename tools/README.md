@@ -13,6 +13,7 @@ tools/
     elf_hash_table.py       ELF64 segment hashes and programmer-style table verify
     sahara_frames.py        Sahara 8-byte header framing
     firehose_read_xml.py    Safe <read> request build/validate, response parse
+    xblsplit.py             Split an XBL image into sbl1.elf/xbl_core.elf/xbl_sec.mbn
   validation/
     readback_manifest.py    Offline image size/hash manifest verifier
     preflight_geometry.py   Firehose <program> geometry/size/overlap preflight
@@ -74,6 +75,22 @@ python3 tools/analysis/firehose_read_xml.py parse --text-file responses.txt
 ```
 
 The built request has no `filename` attribute and uses a 4096-byte sector.
+
+### XBL splitter
+
+```bash
+python3 tools/analysis/xblsplit.py xbl.img -o out/
+# optional overrides when the automatic classification is ambiguous:
+python3 tools/analysis/xblsplit.py xbl.img -o out/ \
+  --core-addr 0x9fc00000 --sec-addr 0x14699000
+```
+
+Prints the full program-header table before writing `sbl1.elf`,
+`xbl_core.elf` and `xbl_sec.mbn`. It is a read-only port of
+[`linux-msm/xbltools`](https://github.com/linux-msm/xbltools) that removes
+the upstream SDM845-only XBL-Core address heuristic and adds explicit
+overrides. Verify the resulting `sbl1.elf` entry/segment table against a
+known address for your build before trusting it.
 
 ### Readback manifest
 
