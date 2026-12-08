@@ -48,6 +48,8 @@ Nothing here is vendored; see [THIRD-PARTY-LICENSES](THIRD-PARTY-LICENSES.md).
 | [`mikoker/deeptest`](https://github.com/mikoker/deeptest) | Newer HeyTap/OnePlus protocol (not compatible) |
 | [Pen Test Partners, SDM660 bootloader](https://www.pentestpartners.com/security-blog/) | CVE-2021-1931 class context |
 | [`atlas4381/qualcomm_avb_exploit_poc`](https://github.com/atlas4381/qualcomm_avb_exploit_poc) | NO_AVB/Keymaster reference |
+| [`koaaN/arbextract`](https://github.com/koaaN/arbextract) | ARB/OEM metadata parser for newer `xbl_config` layouts |
+| [`Dere3046/xbl-dtb`](https://github.com/Dere3046/xbl-dtb) | `xbl_config` fixtures (`ace`, `k90pm`) used for parser checks |
 | [`kasnria001/qualcomm_noavb_exploit_common`](https://github.com/kasnria001/qualcomm_noavb_exploit_common) | NO_AVB variant |
 | [`Qingizi7/iQOO_Neo8_bl-unlock`](https://github.com/Qingizi7/iQOO_Neo8_bl-unlock) | Direct `devinfo` reference |
 | [`longterm.io`](https://longterm.io/cve-2020-0423.html) | 0423 root model |

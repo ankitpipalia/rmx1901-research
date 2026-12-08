@@ -198,6 +198,17 @@ parser.
 **Blocker:** Neither tool was available on the hosts; do not flash older
 firmware without it.
 
+**2026-12-09 update (still open):** the public `arbextract` and `arbread`
+readers were checked against the `xbl-dtb` fixtures and agree there
+(`ace_xbl_config_a.img` → OEM 3.0 / ARB 0; `k90pm_xbl_config_a.img` → OEM
+3.0 / ARB 1). They do **not** match C.01: its `xbl_config` hash segment is
+program header 1, flags `0x02200000`, offset `0x1000`, size `0x1a88`, with a
+0x28-byte legacy header (hash table at `+0x28`, signature size `0x100`, cert
+chain `0x1800`). The `0x02000000`/`+0x40` reader finds no segment, and
+`arbextract`'s header scan accepts a false positive and prints garbage. Q15 is
+therefore still open for C.01; use a C.01-specific parser or `secimage`, not
+the newer-layout readers.
+
 ---
 
 ## Q16. Do the F.01 ABL claims hold?
