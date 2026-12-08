@@ -37,6 +37,7 @@ If a claim is not in this table, treat it as context, not a result.
 | 61 | The loader verifier `0x307FD8 → 0x308BD4` succeeds iff `[0x14810000+4] == 0` | **D** | `0x308BD4` writes `0` on success/`0x24` on failure; earlier "nonzero" reading corrected |
 | 62 | The corrected emulator reaches loader-verifier PASS | **D** | Real `0x30E0AC` + context refresh; stop at protocol/hardware wait `0x314F08` |
 | 63 | v13/v15 stage-2 sets `state+0xB8=1`, `state+0x1D8=0x1469C000` (XBL_SEC) | **D** | Instruction trace; not device-served |
+| 63a | The PBL dispatcher can overwrite `state+0x40`; the patched v15 re-asserts `0x14844FD8` and produces `shared+0x20 = 0x14844FD8` | **E** | Logic-level handoff test (transport/post-loader stubs); stock backup produces 0 |
 | 64 | `LoadImageAndAuth` (`0x57D0`) sends the Keymaster milestone; `0x1A28` is post-milestone | **D** | ABL strings/call at `0x6610`; upstream `VerifiedBoot.c` |
 | 65 | A direct unlock write still checks `0x57C0`; the corrected build patches it to 3 | **D** | `0x1C378` check; `0x25D50` rollback at `0x25F84` |
 | 66 | The corrected v13/v15 + auto-unlock chain was tested on the device | **N** | Not run; last device serves were v9/v10 on 2026-11-22 |

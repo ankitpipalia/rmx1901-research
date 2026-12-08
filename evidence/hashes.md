@@ -50,7 +50,8 @@ the private workspace. A prefix is an identifier, not a complete digest.
 | Test A patched XBL | `6982bba2…` |
 | B0 re-hashed XBL | `f541fbfc…` |
 | Earlier wrong readback hash (`xbl`) | `4b5f64a1…` (host framing artifact) |
-| `segment1_v15_boot.bin` (stage-2) | `e7e97c37…` |
+| `segment1_v15_boot.bin` (stage-2, patched 2026-12-09) | `3913ebc2…` |
+| `segment1_v15_boot.pre-state40.bin` (pre-patch backup) | `e7e97c37…` |
 | `c01_xbl_v6_1_unlockforce.img` | `0fa09c7e…` |
 | `c01_abl_unlock_force.img` | `4a02ef8c…` |
 | `c01_linuxloader_auto_unlock.pe` (2026-12-09) | `ae8c7793…` |

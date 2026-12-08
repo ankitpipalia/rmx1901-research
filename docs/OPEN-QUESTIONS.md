@@ -244,6 +244,13 @@ artifact; the corrected stage-2 sets the two handoff slots and the corrected
 carrier patches the SBL1 auth paths. If it reaches XBL_SEC, the boot chain is
 in a position to run the modified ABL.
 
+**Offline update (2026-12-09):** the PBL dispatcher overwrites `state+0x40`
+from the loader control block; the patched v15 re-asserts `0x14844FD8`, and a
+logic-level handoff test with the transport/post-loader code stubbed now
+reaches XBL_SEC with `shared+0x20 = 0x14844FD8`. The unpatched build produces
+`shared+0x20 = 0`. This resolves the handoff-target logic, not the hardware
+question; the device probe below is still required.
+
 **Next probe:** Cold EDL serve of `segment1_v15_boot.bin` plus the
 `unlock_force` carrier; capture the post-`DONE` state; read the staged
 destination range back byte-for-byte (D1), then run a non-writing marker gate

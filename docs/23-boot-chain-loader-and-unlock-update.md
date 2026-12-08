@@ -64,14 +64,25 @@ The corrected stage-2 (v13/v14/v15) sets the two handoff slots:
 
 - `state+0xB8 = 1` selects the alternate slot pair;
 - `state+0x1D8 = 0x1469C000` is the PBL's EL3 jump target;
-- `state+0x40` remains the SBL1 dispatcher `0x14844FD8` (XBL_SEC's EL1 target).
+- `state+0x40` is the SBL1 dispatcher `0x14844FD8` (XBL_SEC's EL1 target).
+
+A new offline check found that the dispatcher path at `0x30B4A8` overwrites
+`state+0x40` from the loader control block's `+0x60`, which no PBL writer
+visibly initializes. `0x311290` copies `state+0x40` to `shared+0x20`, which
+XBL_SEC uses as its EL1 `ERET` target, so that overwrite could hand off with
+a zero target. The v15 phase now re-asserts `state+0x40 = 0x14844FD8` at
+`0x149FF21C` before rebuilding the shared block. A logic-level test with the
+transport/post-loader code stubbed shows `shared+0x20 = 0x14844FD8` and XBL_SEC
+entry for the patched stage-2 (`3913ebc2…`); the unpatched backup (`e7e97c37…`)
+produces `shared+0x20 = 0`.
 
 This model explains the earlier failed serves: every v9/v10 payload jumped
 straight to SBL1 at EL3, where C.01's entry is a literal `b .`. The corrected
 v13/v15 chain was built but not served; the device is still locked.
 
 **Confidence:** derived from the binaries and instruction-level tracing;
-device execution of v13/v15 is unverified.
+device execution of v13/v15 is unverified. The handoff test is logic-level,
+not hardware.
 
 ---
 

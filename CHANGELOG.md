@@ -13,6 +13,14 @@
   and patches the `0x57C0` rollback gate.
 - Added the 2026-12-09 public source sweep, including the device-verified
   UniXNU-rmx1901 U-Boot/UEFI port and the ABL container facts.
+- Fixed the repeat-boot wipe-BCB rewrite in the ABL writer: the
+  already-unlocked branch now returns through a stub instead of rewriting
+  `recovery\n--format_data\n`; the first unlock is still destructive.
+- Fixed the v15 handoff target: the PBL dispatcher can overwrite
+  `state+0x40` from the loader control block, so the phase now re-asserts
+  `0x14844FD8` before rebuilding the XBL_SEC shared block. The patched
+  stage-2 is `3913ebc2…`; a logic-level handoff test reaches XBL_SEC with
+  `shared+0x20 = 0x14844FD8`, while the unpatched backup produces 0.
 - Updated the README, index, verified-results, open-questions, experiment
   matrix and timeline. The bootloader remains locked; no unlock is claimed.
 
