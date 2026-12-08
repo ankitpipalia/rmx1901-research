@@ -209,6 +209,13 @@ chain `0x1800`). The `0x02000000`/`+0x40` reader finds no segment, and
 therefore still open for C.01; use a C.01-specific parser or `secimage`, not
 the newer-layout readers.
 
+The 0x1800 cert area was also parsed: it is an OPPO attestation chain (leaf
+`CN=OPPO 18081` with SW_ID/HW_ID/OEM_ID/SW_SIZE/MODEL_ID/SHA256/DEBUG/
+IN_USE_SOC_HW_VERSION OIDs, intermediate `OPPO Attestation CA`, root
+`OPPO ROOT CA`), and XBL/xbl_config carry the same chain. No ARB field is in
+the leaf subject or extensions; the ARB is likely a QFPROM/secure-boot input,
+not an image field.
+
 ---
 
 ## Q16. Do the F.01 ABL claims hold?

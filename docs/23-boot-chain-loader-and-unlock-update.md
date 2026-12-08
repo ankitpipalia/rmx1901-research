@@ -76,6 +76,11 @@ transport/post-loader code stubbed shows `shared+0x20 = 0x14844FD8` and XBL_SEC
 entry for the patched stage-2 (`3913ebc2…`); the unpatched backup (`e7e97c37…`)
 produces `shared+0x20 = 0`.
 
+This is also a regression of the earlier V8 forced-entry build: V8 wrote the
+served entry into `state+0x40` but handed off to SBL1 at EL3, which crashed.
+The v15 patch restores the re-assertion in the XBL_SEC form instead of jumping
+straight to SBL1.
+
 This model explains the earlier failed serves: every v9/v10 payload jumped
 straight to SBL1 at EL3, where C.01's entry is a literal `b .`. The corrected
 v13/v15 chain was built but not served; the device is still locked.

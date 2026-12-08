@@ -41,6 +41,7 @@ If a claim is not in this table, treat it as context, not a result.
 | 64 | `LoadImageAndAuth` (`0x57D0`) sends the Keymaster milestone; `0x1A28` is post-milestone | **D** | ABL strings/call at `0x6610`; upstream `VerifiedBoot.c` |
 | 65 | A direct unlock write still checks `0x57C0`; the corrected build patches it to 3 | **D** | `0x1C378` check; `0x25D50` rollback at `0x25F84` |
 | 66 | The corrected v13/v15 + auto-unlock chain was tested on the device | **N** | Not run; last device serves were v9/v10 on 2026-11-22 |
+| 67 | The XBL/xbl_config cert area is an OPPO attestation chain with no ARB field | **D** | `openssl x509`/`asn1parse`: leaf `CN=OPPO 18081`, intermediate/root OPPO CAs; Q15 still open |
 
 ## Android privilege escalation
 

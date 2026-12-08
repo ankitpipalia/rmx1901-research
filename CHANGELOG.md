@@ -21,6 +21,9 @@
   `0x14844FD8` before rebuilding the XBL_SEC shared block. The patched
   stage-2 is `3913ebc2…`; a logic-level handoff test reaches XBL_SEC with
   `shared+0x20 = 0x14844FD8`, while the unpatched backup produces 0.
+- Parsed the XBL/xbl_config certificate area: it is an OPPO attestation
+  chain with no ARB field, so Q15 remains open and is likely a
+  QFPROM/secure-boot input rather than an image field.
 - Updated the README, index, verified-results, open-questions, experiment
   matrix and timeline. The bootloader remains locked; no unlock is claimed.
 
