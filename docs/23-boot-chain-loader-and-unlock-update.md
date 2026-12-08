@@ -137,6 +137,11 @@ userdata, exactly as with the stock `fastboot flashing unlock`. The
 repeat-boot stub only prevents re-setting that message after the device is
 already unlocked.
 
+A Unicorn harness runs the real `0x25D50` with `is_unlocked` already 1 and the
+allocator/persistence calls stubbed: only the allocator and the writer
+epilogue execute, `x0` returns 0, and none of `0x1BAE0`, `0x1C378`,
+`0x25EE8` or the `0x25F84` rollback runs.
+
 Unicorn verification of the corrected build:
 
 ```

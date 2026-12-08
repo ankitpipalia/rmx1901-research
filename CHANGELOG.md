@@ -15,7 +15,9 @@
   UniXNU-rmx1901 U-Boot/UEFI port and the ABL container facts.
 - Fixed the repeat-boot wipe-BCB rewrite in the ABL writer: the
   already-unlocked branch now returns through a stub instead of rewriting
-  `recovery\n--format_data\n`; the first unlock is still destructive.
+  `recovery\n--format_data\n`; a Unicorn harness confirms the path takes
+  only the allocator and epilogue and returns 0. The first unlock is still
+  destructive.
 - Fixed the v15 handoff target: the PBL dispatcher can overwrite
   `state+0x40` from the loader control block, so the phase now re-asserts
   `0x14844FD8` before rebuilding the XBL_SEC shared block. The patched
