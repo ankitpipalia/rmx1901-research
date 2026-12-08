@@ -115,6 +115,12 @@ two-instruction stub (`mov x20,xzr; b 0x26014`) that returns success through
 the writer epilogue; a first unlock still takes the normal
 store/persist/recovery path once.
 
+The first unlock is destructive. The writer also sets the
+`recovery\n--format_data\n` BCB, so the next boot is expected to wipe
+userdata, exactly as with the stock `fastboot flashing unlock`. The
+repeat-boot stub only prevents re-setting that message after the device is
+already unlocked.
+
 Unicorn verification of the corrected build:
 
 ```
