@@ -153,7 +153,11 @@ project:
 The repo proves custom boot images run on RMX1901, but it does **not**
 document how the bootloader was unlocked; its flashing path assumes a unit
 that already accepts custom images. It is a corroborating lead for the ABL
-layout/device test, not a bypass.
+layout/device test, not a bypass. In particular, its `fastboot flash` and
+`fastboot erase misc` steps assume an unlocked or patched ABL; on a locked
+unit those commands may be rejected. The `misc` BCB protection is still worth
+adding to the recovery checklist, but clear it through an authorized path and
+verify the lock-state gating before relying on it.
 
 The official Deep Testing route remains closed for RMX1901 (`-1002`), and no
 current public unlock method appeared.
