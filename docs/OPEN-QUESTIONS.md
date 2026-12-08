@@ -45,7 +45,8 @@ host sequence and observe whether the PBL reaches the loader dispatch.
 
 **Blocker:** The current host sequence is built around a fixed 22-phdr fake
 ELF; the PBL's requests are driven by the served ELF, so a new sequence is
-needed.
+needed. The corrected v13/v15 stage-2 is offline-built but not device-tested;
+see [doc 23](23-boot-chain-loader-and-unlock-update.md).
 
 ---
 
@@ -108,7 +109,8 @@ basis for a storage-boot patch.
 
 **Next probe:** Run the `segment1_shadow_test.bin` payload, check the
 `PBLSHADOW*` magics, then add the `0x30E0AC`/`0x30FBF8` calls and the flag
-effect.
+effect. Note: `0x30E0AC` is now known to be the loader control-block template
+copy, not a storage handler (see [doc 23](23-boot-chain-loader-and-unlock-update.md)).
 
 **Blocker:** Not run; `0x1481F000` is overwritten without save/restore.
 
@@ -221,6 +223,24 @@ test of the predicate.
 
 **Blocker:** VIP is already off on this unit, so the motivation is low; a
 different unit may differ.
+
+---
+
+## Q18. Does the corrected v13/v15 stage-2 reach XBL_SEC on the device?
+
+**Why it matters:** The PBL loader-verifier “blocker” was an emulator stub
+artifact; the corrected stage-2 sets the two handoff slots and the corrected
+carrier patches the SBL1 auth paths. If it reaches XBL_SEC, the boot chain is
+in a position to run the modified ABL.
+
+**Next probe:** Cold EDL serve of `segment1_v15_boot.bin` plus the
+`unlock_force` carrier; capture the post-`DONE` state; read the staged
+destination range back byte-for-byte (D1), then run a non-writing marker gate
+before any unlock write.
+
+**Blocker:** Device testing is not authorized in this offline phase. The last
+serves (v9/v10) used the old EL model and returned to EDL; each further attempt
+needs a fresh cold EDL entry after the PBL USB wedge.
 
 ---
 

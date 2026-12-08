@@ -30,6 +30,11 @@ milestones that shaped the published record.
 | 2026-11-12 | Root | Nightzuku root mode fixed by exporting the Android environment | Shizuku server as uid 0 |
 | 2026-11-12 | Research | CVE-2021-1931 audit; F.01 claims checked | Real bug, unreachable on stock C.01 |
 | 2026-11-13 | Publication | Sanitized 22-workstream repository assembled, scanned, and published | This record |
+| 2026-11-19 | Boot chain | Staging ladder; 124 KiB + `0x2A10` delivery booted; marker showed stock ABL still ran | Payload delivery solved; hook re-sited |
+| 2026-11-22 | Boot chain | XBL_SEC model; v13/v14 stage-2; v9/v10 device serves returned to EDL | Correct EL model; PBL USB wedge |
+| 2026-11-25 | Boot chain | Faithful PBL emulator built; loader "control-block blocker" recorded | Later corrected (emulator stub artifact) |
+| 2026-11-26 | Boot chain | Deterministic auto-unlock ABL built (0x1A28 site) | Later corrected (post-milestone) |
+| 2026-12-09 | Boot chain | Review corrected the verifier and milestone analysis; pre-milestone build; UniXNU lead | Device test pending; still locked |
 
 ## Phase summary
 
@@ -53,6 +58,16 @@ enforcement point unlocalized.
 Recovery, sanitization, tooling, and publication. The K3 and OTA work were
 folded in as compatibility/recovery case studies.
 
+### Phase 4 — Boot-chain correction (Nov 19 – Dec 9)
+
+A second boot-chain push moved from the first XBL negative tests to a staged
+RAM-only chain: the PBL's tail handlers, the XBL_SEC two-slot handoff, a
+corrected stage-2, and a headless ABL unlock path. The 2026-12-09 review
+corrected two important readings — the loader control block is a ROM template
+copied by `0x30E0AC`, and the headless unlock write must run before
+`LoadImageAndAuth` sends the Keymaster milestone. The corrected chain is
+static/emulated only; the device is still locked.
+
 ## What changed the plan
 
 | Event | Plan change |
@@ -64,6 +79,8 @@ folded in as compatibility/recovery case studies.
 | UFS hang | Storage-load route blocked in EDL |
 | Test A/B0 EDL | Stopped boot-chain writes; returned to read-only probes |
 | Runtime root | Enabled read-only dumps and Nightzuku |
+| Control-block “blocker” was a stub artifact | Ran the real `0x30E0AC`; loader verifier PASS in emulation |
+| Auto-unlock site was post-milestone | Moved the hook to `0x19A0`; added the `0x57C0` rollback patch |
 
 ## What did not change
 

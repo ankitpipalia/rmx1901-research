@@ -33,6 +33,13 @@ If a claim is not in this table, treat it as context, not a result.
 | 18 | The XBL hash segment is signed | **D** | 16-entry table at `0x1028`, 256-byte signature at `0x1228`, cert chain at `0x1328` |
 | 19 | The PBL enforces the XBL signature on the storage path | **I** | Leading hypothesis for Test A/B0; not localized |
 | 20 | A modified ABL would boot | **N** | Blocked by XBL authentication; not attempted |
+| 60 | `0x30E0AC` copies the PBL loader control-block template from `0x327D80` to `0x14810000` | **D** | Handler disassembly; `0x130`-byte copy + descriptor zeroing |
+| 61 | The loader verifier `0x307FD8 → 0x308BD4` succeeds iff `[0x14810000+4] == 0` | **D** | `0x308BD4` writes `0` on success/`0x24` on failure; earlier "nonzero" reading corrected |
+| 62 | The corrected emulator reaches loader-verifier PASS | **D** | Real `0x30E0AC` + context refresh; stop at protocol/hardware wait `0x314F08` |
+| 63 | v13/v15 stage-2 sets `state+0xB8=1`, `state+0x1D8=0x1469C000` (XBL_SEC) | **D** | Instruction trace; not device-served |
+| 64 | `LoadImageAndAuth` (`0x57D0`) sends the Keymaster milestone; `0x1A28` is post-milestone | **D** | ABL strings/call at `0x6610`; upstream `VerifiedBoot.c` |
+| 65 | A direct unlock write still checks `0x57C0`; the corrected build patches it to 3 | **D** | `0x1C378` check; `0x25D50` rollback at `0x25F84` |
+| 66 | The corrected v13/v15 + auto-unlock chain was tested on the device | **N** | Not run; last device serves were v9/v10 on 2026-11-22 |
 
 ## Android privilege escalation
 
@@ -100,3 +107,4 @@ If a claim is not in this table, treat it as context, not a result.
 | Device CVE-2020-0423 root chain | **No** |
 | Vendor token / signing key | **No** |
 | Universal SDM710 result | **No** |
+| Device validation of the corrected v13/v15 or pre-milestone auto-unlock chain | **No** |

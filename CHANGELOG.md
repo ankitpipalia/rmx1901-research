@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-09 — boot-chain loader and unlock correction
+
+- Added [doc 23](docs/23-boot-chain-loader-and-unlock-update.md): the PBL
+  loader control block is a ROM template copied by `0x30E0AC`, not missing
+  state; the verifier succeeds when `[0x14810000+4] == 0`, and the earlier
+  nonzero reading was inverted.
+- Recorded the corrected XBL_SEC two-slot handoff model (v13/v15) and the
+  fact that it has not been device-served.
+- Corrected the headless unlock analysis: `0x1A28` is after
+  `LoadImageAndAuth`/`VBSendMilestone`; the corrected build hooks `0x19A0`
+  and patches the `0x57C0` rollback gate.
+- Added the 2026-12-09 public source sweep, including the device-verified
+  UniXNU-rmx1901 U-Boot/UEFI port and the ABL container facts.
+- Updated the README, index, verified-results, open-questions, experiment
+  matrix and timeline. The bootloader remains locked; no unlock is claimed.
+
 ## 2026-11-13 — initial public research record
 
 - Published the sanitized 22-workstream research record for the Realme X

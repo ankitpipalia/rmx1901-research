@@ -145,3 +145,4 @@ See [OPEN-QUESTIONS](OPEN-QUESTIONS.md).
 - Firehose/VIP: [11](11-firehose-vip-audit.md)
 - Public research: [18](18-public-research-cve-triage.md)
 - Recovery: [17](17-recovery-backup-gpt.md)
+- 2026-12-09 loader/unlock update: [23](23-boot-chain-loader-and-unlock-update.md)

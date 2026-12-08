@@ -10,7 +10,7 @@ persistent root were achieved. Runtime uid 0 on C.01 is temporary and is
 lost on reboot. See [VERIFIED-RESULTS](VERIFIED-RESULTS.md) for the
 claim-by-claim evidence table.
 
-## Core write-ups (22 workstreams)
+## Core write-ups (23 workstreams)
 
 ### Android privilege escalation
 
@@ -32,6 +32,7 @@ claim-by-claim evidence table.
 | 9 | [PBL boot-context probes](09-pbl-boot-context-probes.md) | Programmer path confirmed; storage boot hangs |
 | 10 | [XBL/ABL authentication and negative tests](10-xbl-abl-auth-negative-tests.md) | Test A/B0 rejected; stock restored |
 | 11 | [Firehose/VIP authorization](11-firehose-vip-audit.md) | VIP off; 17-range whitelist analysed |
+| 23 | [Boot-chain loader and unlock update (2026-12-09)](23-boot-chain-loader-and-unlock-update.md) | PBL verifier corrected; pre-milestone unlock site; device test pending |
 
 ### Vendor flows and recovery
 
@@ -81,7 +82,8 @@ claim-by-claim evidence table.
 
 **If you want the unlock story:** [07](07-pbl-programmer-auth.md) →
 [08](08-pbl-execution-oracle.md) → [09](09-pbl-boot-context-probes.md) →
-[10](10-xbl-abl-auth-negative-tests.md) → [21](21-closed-routes.md).
+[10](10-xbl-abl-auth-negative-tests.md) →
+[23](23-boot-chain-loader-and-unlock-update.md) → [21](21-closed-routes.md).
 
 **If you want the Android exploit story:** [01](01-runtime-root-cve-2020-0041.md)
 → [02](02-uid1000-cve-2024-31317.md) → [03](03-cve-2020-0423-binder-uaf.md)

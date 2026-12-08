@@ -1,5 +1,10 @@
 # Overview
 
+> **2026-12-09 update:** the boot-chain record has been extended with a
+> corrected PBL loader-verifier analysis and a pre-milestone headless unlock
+> site. The bootloader remains locked and the corrected chain is not
+> device-tested; see [doc 23](23-boot-chain-loader-and-unlock-update.md).
+
 ## 1. Subject
 
 This is a two-week independent security research effort on a personally

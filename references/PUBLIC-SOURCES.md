@@ -11,6 +11,10 @@ Nothing here is vendored; see [THIRD-PARTY-LICENSES](THIRD-PARTY-LICENSES.md).
 | [`bkerler/edl`](https://github.com/bkerler/edl) | Firehose framing and command reference |
 | [`linux-msm/qdl`](https://github.com/linux-msm/qdl) | Firehose `<read>` framing reference |
 | [`838693469/sdm710-lk`](https://github.com/838693469/sdm710-lk) | SDM710 ABL source: `DeviceInfo`, Keymaster client, VerifiedBoot |
+| [CodeLinaro ABL `LA.UM.9.1.1.c25`](https://git.codelinaro.org/clo/la/abl/tianocore/edk2/-/tree/LA.UM.9.1.1.c25) | `DeviceInfo.c`, `UnlockMenu.c`, `avb/VerifiedBoot.c`; milestone order |
+| [`linux-msm/xbltools`](https://github.com/linux-msm/xbltools) | XBL split into `sbl1.elf`, `xbl_core.elf`, `xbl_sec.mbn` |
+| [`alephsecurity/firehorse`](https://github.com/alephsecurity/firehorse) | After-validation PBL/SBL patching reference (older ARM32 targets) |
+| [`SevenStar77777/UniXNU-rmx1901`](https://github.com/SevenStar77777/UniXNU-rmx1901) | Device-verified RMX1901 U-Boot/UEFI; ABL boot-container/DTB/partition facts |
 | [Qualcomm Product Security](https://www.qualcomm.com/company/product-security) | Advisory and disclosure channel |
 
 ## Android privilege escalation

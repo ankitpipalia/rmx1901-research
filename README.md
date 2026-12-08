@@ -15,6 +15,12 @@ root toolkit, or a one-click exploit.
 > Modified XBL images did not boot. All experiments were performed on an
 > owned device, with recovery available, and no third-party device was
 > touched.
+>
+> **2026-12-09 offline update:** the PBL loader-verifier analysis was
+> corrected, and the headless unlock write was re-sited before the Keymaster
+> milestone. Both changes are static/emulated only; the corrected v13/v15
+> chain has **not** been device-tested. See
+> [doc 23](docs/23-boot-chain-loader-and-unlock-update.md).
 
 ---
 
@@ -44,6 +50,7 @@ root toolkit, or a one-click exploit.
 | A.05 downgrade / A.20 corpus | Kernel code unchanged; user space 18 months older; bootloader not weakened | [20](docs/20-a05-downgrade-a20-kernel.md) |
 | Closed routes | `devinfo`, RPMB/Keymaster, NO_AVB, GBL, ABL token, e=3 | [21](docs/21-closed-routes.md) |
 | VM/KASAN lab | CVE-2020-0423 reproduced: 351 reports vs 0 on the fixed control | [22](docs/22-vm-kasan-lab.md) |
+| Boot-chain loader/unlock update (2026-12-09) | PBL verifier corrected; pre-milestone unlock site; device test pending | [23](docs/23-boot-chain-loader-and-unlock-update.md) |
 
 Supporting material:
 
@@ -94,7 +101,9 @@ kernel `4.9.112-perf+`.
    persistent unlock.
 4. **Modified boot chains were rejected.** A two-site patched XBL and a
    benign re-hashed XBL both failed to boot and fell to EDL. The stock
-   images were restored. The exact rejecting gate is not localized.
+   images were restored. The later work decoded the PBL loader verifier
+   (`0x307FD8 → 0x308BD4`) and built a corrected v13/v15 chain, but that
+   chain has **not** been device-tested.
 5. **The official unlock route is closed for this model.** Realme's server
    returns `-1002` ("this model does not support the application"). The
    316-byte vendor blob is signed; root can write the slot but cannot mint
@@ -102,6 +111,12 @@ kernel `4.9.112-perf+`.
    check is not.
 6. **The device is recoverable.** The signed programmer, verified GPTs,
    C.01 boot-chain set, and cold-power-cycle procedure were all validated.
+7. **The headless unlock write must be pre-milestone.** `LoadImageAndAuth`
+   (`0x57D0`) sends the Keymaster milestone at its end; the earlier
+   `0x1A28` auto-unlock site was therefore too late. The corrected build
+   hooks `0x19A0` and also patches the `0x57C0` rollback gate. Unicorn
+   passes; device persistence is still unverified. See
+   [doc 23](docs/23-boot-chain-loader-and-unlock-update.md).
 
 ---
 
@@ -115,6 +130,8 @@ kernel `4.9.112-perf+`.
 - No working CVE-2020-0423 root chain on the device.
 - No vendor token, signing key, or engineering ABL.
 - No claim that a modified programmer is a universal unlock.
+- No device validation of the corrected v13/v15 or pre-milestone auto-unlock
+  chain.
 
 Where a result is inferred rather than measured, the document says so. The
 [VERIFIED-RESULTS](docs/VERIFIED-RESULTS.md) table separates measured,

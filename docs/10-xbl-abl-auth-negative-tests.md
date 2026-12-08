@@ -226,4 +226,5 @@ It was not completed because:
 - Boot-context probes: [09](09-pbl-boot-context-probes.md)
 - Firehose/VIP: [11](11-firehose-vip-audit.md)
 - Closed routes: [21](21-closed-routes.md)
+- 2026-12-09 loader/unlock update: [23](23-boot-chain-loader-and-unlock-update.md)
 - Companion tooling: <https://github.com/ankitpipalia/pblexp-macos>

@@ -59,6 +59,22 @@ counted under its first label.
 | NOT RUN | 1 |
 | CLOSED | 2 |
 
+## 2026-12-09 offline boot-chain update
+
+These rows were added after the initial publication; they are not included in
+the E01–E35 totals above.
+
+| ID | Experiment | Question | Result | Status | Doc |
+|---|---|---|---|---|---|
+| E36 | PBL `0x30E0AC` disassembly | Is the loader control block really missing? | No; it copies the ROM template at `0x327D80` to `0x14810000` | PASS | [23](23-boot-chain-loader-and-unlock-update.md) |
+| E37 | Corrected faithful emulator | Does the loader verifier pass with the real handler? | `0x307FD8 → 0x308BD4` returns 1; stop at `0x314F08` | PASS | [23](23-boot-chain-loader-and-unlock-update.md) |
+| E38 | Pre-milestone auto-unlock build | Can the writer run before `VBSendMilestone`? | Hook `0x19A0` + `0x57C0` patch; Unicorn PASS | PASS | [23](23-boot-chain-loader-and-unlock-update.md) |
+| E39 | Corrected carrier build/audit | Does it stage the new ABL byte-for-byte? | Embedded PE hash matches; audit PASS | PASS | [23](23-boot-chain-loader-and-unlock-update.md) |
+| E40 | Device serve of corrected v13/v15 | Does the chain reach XBL_SEC on hardware? | Not run | NOT RUN | [23](23-boot-chain-loader-and-unlock-update.md) |
+| E41 | D1 destination read-back | Do the staged bytes survive to the consumer? | Not run | NOT RUN | [23](23-boot-chain-loader-and-unlock-update.md) |
+| E42 | Non-writing marker gate | Did the modified `LinuxLoader.efi` execute? | Not run | NOT RUN | [23](23-boot-chain-loader-and-unlock-update.md) |
+| E43 | Browser source sweep (2026-12-09) | Any new public RMX1901 unlock/boot-chain material? | UniXNU-rmx1901 port found; no unlock method | PASS | [23](23-boot-chain-loader-and-unlock-update.md) |
+
 ## Notes
 
 - E26 is marked PASS because it answered the question (VIP off), but it was
