@@ -107,6 +107,14 @@ reach its rollback path at `0x25F84` and clear `is_unlocked` again. The
 corrected build patches `0x57C0` to `mov w0,#3`, exactly as the fastboot
 `unlock_force` variant does.
 
+A repeat-boot defect also had to be fixed. `0x25D50`'s already-unlocked branch
+(`0x25DDC`) originally fell into `0x25E74`, which writes
+`recovery\n--format_data\n`. Calling the writer on every normal boot would
+therefore set the wipe BCB every boot. The branch is now redirected to a
+two-instruction stub (`mov x20,xzr; b 0x26014`) that returns success through
+the writer epilogue; a first unlock still takes the normal
+store/persist/recovery path once.
+
 Unicorn verification of the corrected build:
 
 ```

@@ -53,9 +53,9 @@ the private workspace. A prefix is an identifier, not a complete digest.
 | `segment1_v15_boot.bin` (stage-2) | `e7e97c37…` |
 | `c01_xbl_v6_1_unlockforce.img` | `0fa09c7e…` |
 | `c01_abl_unlock_force.img` | `4a02ef8c…` |
-| `c01_linuxloader_auto_unlock.pe` (2026-12-09) | `44d7c461…` |
-| `c01_abl_auto_unlock.img` (2026-12-09) | `3bc6ee3a…` |
-| `c01_xbl_v6_1_autounlock.img` (2026-12-09) | `deec3c75…` |
+| `c01_linuxloader_auto_unlock.pe` (2026-12-09) | `ae8c7793…` |
+| `c01_abl_auto_unlock.img` (2026-12-09) | `c40d81ac…` |
+| `c01_xbl_v6_1_autounlock.img` (2026-12-09) | `20101445…` |
 
 ## Lab kernels and patches
 
