@@ -80,10 +80,11 @@ builder `0x30BC4C` is stubbed because an unstubbed run reaches its
 `pbl_auth.c` check at `0x30BFC4` and fails there (status `0xA0110`) without
 the device’s XBL_SEC auth/QFPROM state.
 
-XBL_SEC entry is observed, but its `ERET` at `0x1469C13C` is not. Feeding
-the early QFPROM read at `0x146A08E0` (the loop loads `x10=0x791000`, 8 bytes) fake data lets it proceed, then it
-panics at `0x1469DB10` after a `0x55AA`/`0xFFF` integrity check. The real
-FIFO/QFPROM data is required; the handoff test stops at XBL_SEC entry.
+XBL_SEC entry is observed, but its `ERET` at `0x1469C13C` is not. The helper
+`0x146A0868` reads a 2-byte QFPROM row at `0x791000` into `0x1469BFE0` for
+the `0x1469DB64` check; fake data and stock certificate SHA-256/public-key
+candidates all reach the `0x1469DB10` panic. The 2-byte row is a
+device-specific fuse/OTP value, so the handoff test stops at XBL_SEC entry.
 
 This is also a regression of the earlier V8 forced-entry build: V8 wrote the
 served entry into `state+0x40` but handed off to SBL1 at EL3, which crashed.
@@ -216,9 +217,12 @@ For legacy MBNv5 images, the anti-rollback version is the upper 32 bits of
 the leaf certificate `SW_ID` (`VERSION(32) || IMAGE_ID(32)`), not an
 OEM-metadata field. The C.01 leaves report `VERSION=1` for XBL, `xbl_config`
 and ABL (`SW_ID` `0000000100000000`, `0000000100000025`,
-`000000010000001c`). That makes **ARB = 1** the candidate value; the
-QFPROM/RPMB fuse that enforces it still needs device confirmation. The
-parser is [`tools/analysis/c01_arb.py`](../tools/analysis/c01_arb.py).
+`000000010000001c`). The extracted stock OTA `PCGM00_11_OTA_2130`
+`xbl_config` also reports `0000000100000025` / VERSION 1, corroborating the
+candidate across two stock builds. That makes **ARB = 1** the candidate
+value; the QFPROM/RPMB fuse that enforces it still needs device
+confirmation. The parser is
+[`tools/analysis/c01_arb.py`](../tools/analysis/c01_arb.py).
 
 ## What is not claimed
 
