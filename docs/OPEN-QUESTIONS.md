@@ -291,8 +291,10 @@ product list includes SDM710/SDM712; the public PoC is SDM845-only.
 emulated: `0x13 → 0x308E28 → 0x307FD8` (frame `0x20`) → `0x308DF8` (frame
 `0x40`), i.e. `0x60` per reset. The stack top is `0x1480FBB0`; 128 resets
 exhaust the `0x3000` stack, and 201 loop entries reach `SP=0x1480B0B0`.
-This confirms the vulnerability condition, not a working exploit; the
-SDM710 finish-payload port remains the open work.
+The `0x1480B420` image pointer sits at SP after about 191 resets; the
+public katana count of 175 is SDM845-specific. This confirms the
+vulnerability condition, not a working exploit; the SDM710 finish-payload
+port remains the open work.
 
 **Next probe:** Port the public katana finish payload to the C.01 PBL’s
 stack/global layout, comparing the `0x1480B420` image pointer and the
