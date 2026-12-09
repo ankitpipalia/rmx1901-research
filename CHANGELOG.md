@@ -31,9 +31,13 @@
   candidate ARB = 1 (QFPROM/RPMB fuse confirmation pending). Added
   `tools/analysis/c01_arb.py`.
 - Established the offline XBL_SEC limit: entry is reached, but the `ERET`
-  is not observable; faking the early FIFO at `0x146A08E0` leads to a panic
-  at `0x1469DB10` after a `0x55AA`/`0xFFF` integrity check. Real FIFO/QFPROM
-  data is required.
+  is not observable; faking the early QFPROM read at `0x146A08E0` leads to a panic
+  at `0x1469DB10` after a `0x55AA`/`0xFFF` integrity check. The loop loads
+  `x10=0x791000`; real device QFPROM data is required.
+- Emulated the C.01 PBL `0x13` recursion: `0x60` of stack per reset, 128
+  resets exhaust the `0x3000` stack, and 201 loop entries reach
+  `SP=0x1480B0B0`. This confirms the CVE-2021-30327 condition, not a working
+  exploit.
 - Updated the README, index, verified-results, open-questions, experiment
   matrix and timeline. The bootloader remains locked; no unlock is claimed.
 

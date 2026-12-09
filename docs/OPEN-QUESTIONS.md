@@ -265,7 +265,7 @@ post-loader `0x30DE40` checks run for real. An unstubbed `0x30BC4C` reaches
 its `pbl_auth.c` check at `0x30BFC4` and fails there (status `0xA0110`)
 without the device’s XBL_SEC auth/QFPROM state. XBL_SEC entry is observed,
 but its `ERET` at `0x1469C13C` is not: faking the early FIFO at
-`0x146A08E0` lets it proceed, then it panics at `0x1469DB10` after a
+`0x146A08E0` (QFPROM `0x791000`, 8 bytes) lets it proceed, then it panics at `0x1469DB10` after a
 `0x55AA`/`0xFFF` integrity check. The unpatched build produces
 `shared+0x20 = 0`. This resolves the handoff-target logic, not the hardware
 question; the device probe below is still required.
@@ -287,9 +287,16 @@ needs a fresh cold EDL entry after the PBL USB wedge.
 execution and would bypass the `pbl_auth.c` failure at `0x30BFC4`. The CVE
 product list includes SDM710/SDM712; the public PoC is SDM845-only.
 
-**Next probe:** Static analysis of the C.01 PBL `0x308DF8` command loop and
-`0x307FD8` reset path, comparing stack behavior with the public katana packet
-data; a port needs SDM710-specific packets/payload.
+**Offline update (2026-12-09):** the C.01 PBL recursion is present and was
+emulated: `0x13 → 0x308E28 → 0x307FD8` (frame `0x20`) → `0x308DF8` (frame
+`0x40`), i.e. `0x60` per reset. The stack top is `0x1480FBB0`; 128 resets
+exhaust the `0x3000` stack, and 201 loop entries reach `SP=0x1480B0B0`.
+This confirms the vulnerability condition, not a working exploit; the
+SDM710 finish-payload port remains the open work.
+
+**Next probe:** Port the public katana finish payload to the C.01 PBL’s
+stack/global layout, comparing the `0x1480B420` image pointer and the
+`0x1480B498` fake-stack region with the SDM845 payload.
 
 **Blocker:** No public SDM710 port; device testing is not authorized.
 

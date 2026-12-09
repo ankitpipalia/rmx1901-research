@@ -81,7 +81,7 @@ builder `0x30BC4C` is stubbed because an unstubbed run reaches its
 the device’s XBL_SEC auth/QFPROM state.
 
 XBL_SEC entry is observed, but its `ERET` at `0x1469C13C` is not. Feeding
-the early hardware FIFO at `0x146A08E0` fake data lets it proceed, then it
+the early QFPROM read at `0x146A08E0` (the loop loads `x10=0x791000`, 8 bytes) fake data lets it proceed, then it
 panics at `0x1469DB10` after a `0x55AA`/`0xFFF` integrity check. The real
 FIFO/QFPROM data is required; the handoff test stops at XBL_SEC entry.
 
