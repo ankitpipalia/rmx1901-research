@@ -281,6 +281,20 @@ needs a fresh cold EDL entry after the PBL USB wedge.
 
 ---
 
+## Q19. Is the C.01 PBL vulnerable to CVE-2021-30327 (“katana”)?
+
+**Why it matters:** The public Sahara `0x13` reset bug gives PBL EL3
+execution and would bypass the `pbl_auth.c` failure at `0x30BFC4`. The CVE
+product list includes SDM710/SDM712; the public PoC is SDM845-only.
+
+**Next probe:** Static analysis of the C.01 PBL `0x308DF8` command loop and
+`0x307FD8` reset path, comparing stack behavior with the public katana packet
+data; a port needs SDM710-specific packets/payload.
+
+**Blocker:** No public SDM710 port; device testing is not authorized.
+
+---
+
 ## How to use this list
 
 Pick a question only if you have:
