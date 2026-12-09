@@ -74,7 +74,7 @@ the E01–E35 totals above.
 | E41 | D1 destination read-back | Do the staged bytes survive to the consumer? | Not run | NOT RUN | [23](23-boot-chain-loader-and-unlock-update.md) |
 | E42 | Non-writing marker gate | Did the modified `LinuxLoader.efi` execute? | Not run | NOT RUN | [23](23-boot-chain-loader-and-unlock-update.md) |
 | E43 | Browser source sweep (2026-12-09) | Any new public RMX1901 unlock/boot-chain material? | UniXNU-rmx1901 port found; no unlock method | PASS | [23](23-boot-chain-loader-and-unlock-update.md) |
-| E44 | v15 state+0x40 re-assertion | Does XBL_SEC receive a valid `shared+0x20`? | Patched v15: `0x14844FD8`; unpatched backup: 0 | PASS (logic-level) | [23](23-boot-chain-loader-and-unlock-update.md) |
+| E44 | v15 state+0x40 re-assertion | Does XBL_SEC receive a valid `shared+0x20`? | Patched v15: `0x14844FD8`; unpatched backup: 0; XBL_SEC entry observed, but ERET needs real FIFO/QFPROM (fake data panics at `0x1469DB10`) | PASS (logic-level) | [23](23-boot-chain-loader-and-unlock-update.md) |
 | E45 | Auto-unlock repeat-boot writer | Do already-set normal/critical calls skip the wipe message? | `0x25DDC`/`0x25E30` redirected to a success stub; Unicorn harness covers normal/critical × already/first; already = allocator+epilogue, first = persist/`0x1C378`/recovery | PASS (static/emulated) | [23](23-boot-chain-loader-and-unlock-update.md) |
 
 ## Notes

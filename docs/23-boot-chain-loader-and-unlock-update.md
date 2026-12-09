@@ -75,7 +75,15 @@ a zero target. The v15 phase now re-asserts `state+0x40 = 0x14844FD8` at
 Sahara/USB transport, UFS storage and XBL_SEC descriptor builder stubbed shows
 `shared+0x20 = 0x14844FD8` and XBL_SEC entry for the patched stage-2
 (`3913ebc2…`); the post-loader `0x30DE40` checks run for real, and the
-unpatched backup (`e7e97c37…`) produces `shared+0x20 = 0`.
+unpatched backup (`e7e97c37…`) produces `shared+0x20 = 0`. The descriptor
+builder `0x30BC4C` is stubbed because an unstubbed run reaches its
+`pbl_auth.c` check at `0x30BFC4` and fails there (status `0xA0110`) without
+the device’s XBL_SEC auth/QFPROM state.
+
+XBL_SEC entry is observed, but its `ERET` at `0x1469C13C` is not. Feeding
+the early hardware FIFO at `0x146A08E0` fake data lets it proceed, then it
+panics at `0x1469DB10` after a `0x55AA`/`0xFFF` integrity check. The real
+FIFO/QFPROM data is required; the handoff test stops at XBL_SEC entry.
 
 This is also a regression of the earlier V8 forced-entry build: V8 wrote the
 served entry into `state+0x40` but handed off to SBL1 at EL3, which crashed.

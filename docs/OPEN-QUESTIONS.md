@@ -255,7 +255,12 @@ in a position to run the modified ABL.
 from the loader control block; the patched v15 re-asserts `0x14844FD8`, and a
 logic-level handoff test with the Sahara/USB transport, UFS storage and
 `0x30BC4C` stubbed now reaches XBL_SEC with `shared+0x20 = 0x14844FD8`; the
-post-loader `0x30DE40` checks run for real. The unpatched build produces
+post-loader `0x30DE40` checks run for real. An unstubbed `0x30BC4C` reaches
+its `pbl_auth.c` check at `0x30BFC4` and fails there (status `0xA0110`)
+without the device’s XBL_SEC auth/QFPROM state. XBL_SEC entry is observed,
+but its `ERET` at `0x1469C13C` is not: faking the early FIFO at
+`0x146A08E0` lets it proceed, then it panics at `0x1469DB10` after a
+`0x55AA`/`0xFFF` integrity check. The unpatched build produces
 `shared+0x20 = 0`. This resolves the handoff-target logic, not the hardware
 question; the device probe below is still required.
 

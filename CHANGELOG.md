@@ -28,6 +28,10 @@
 - Parsed the XBL/xbl_config certificate area: it is an OPPO attestation
   chain with no ARB field, so Q15 remains open and is likely a
   QFPROM/secure-boot input rather than an image field.
+- Established the offline XBL_SEC limit: entry is reached, but the `ERET`
+  is not observable; faking the early FIFO at `0x146A08E0` leads to a panic
+  at `0x1469DB10` after a `0x55AA`/`0xFFF` integrity check. Real FIFO/QFPROM
+  data is required.
 - Updated the README, index, verified-results, open-questions, experiment
   matrix and timeline. The bootloader remains locked; no unlock is claimed.
 
