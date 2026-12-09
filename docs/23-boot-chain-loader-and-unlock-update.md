@@ -123,12 +123,12 @@ reach its rollback path at `0x25F84` and clear `is_unlocked` again. The
 corrected build patches `0x57C0` to `mov w0,#3`, exactly as the fastboot
 `unlock_force` variant does.
 
-A repeat-boot defect also had to be fixed. `0x25D50`'s already-unlocked branch
-(`0x25DDC`) originally fell into `0x25E74`, which writes
-`recovery\n--format_data\n`. Calling the writer on every normal boot would
-therefore set the wipe BCB every boot. The branch is now redirected to a
-two-instruction stub (`mov x20,xzr; b 0x26014`) that returns success through
-the writer epilogue; a first unlock still takes the normal
+A repeat-boot defect also had to be fixed. `0x25D50`'s already-set branches
+(`0x25DDC` normal, `0x25E30` critical) originally fell into `0x25E74`, which
+writes `recovery\n--format_data\n`. Calling the writer on every normal boot
+would therefore set the wipe BCB every boot. Both branches are now redirected
+to a two-instruction stub (`mov x20,xzr; b 0x26014`) that returns success
+through the writer epilogue; a first normal/critical unlock still takes the
 store/persist/recovery path once.
 
 The first unlock is destructive. The writer also sets the
@@ -137,12 +137,12 @@ userdata, exactly as with the stock `fastboot flashing unlock`. The
 repeat-boot stub only prevents re-setting that message after the device is
 already unlocked.
 
-A Unicorn harness runs the real `0x25D50` with `is_unlocked` already 1 and the
-allocator/persistence calls stubbed: only the allocator and the writer
-epilogue execute, `x0` returns 0, and none of `0x1BAE0`, `0x1C378`,
-`0x25EE8` or the `0x25F84` rollback runs. With `is_unlocked=0`, the same
-harness follows allocator → persist → `0x1C378` → the `0x25EE8` recovery
-label, confirming the first-unlock path still performs the one-time write.
+A Unicorn harness runs the real `0x25D50` across all four normal/critical ×
+already/first combinations with the allocator/persistence calls stubbed. The
+already paths execute only the allocator and writer epilogue, return 0, and
+none of `0x1BAE0`, `0x1C378`, `0x25EE8` or the `0x25F84` rollback runs. The
+first paths follow allocator → persist → `0x1C378` → the `0x25EE8` recovery
+label, confirming the one-time write is still taken.
 
 Unicorn verification of the corrected build:
 

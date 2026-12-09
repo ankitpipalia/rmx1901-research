@@ -13,12 +13,13 @@
   and patches the `0x57C0` rollback gate.
 - Added the 2026-12-09 public source sweep, including the device-verified
   UniXNU-rmx1901 U-Boot/UEFI port and the ABL container facts.
-- Fixed the repeat-boot wipe-BCB rewrite in the ABL writer: the
-  already-unlocked branch now returns through a stub instead of rewriting
-  `recovery\n--format_data\n`; a Unicorn harness confirms the already-unlocked
-  path takes only the allocator and epilogue and returns 0, while the
-  first-unlock mode still reaches the one-time persist/`0x1C378`/recovery
-  path. The first unlock is still destructive.
+- Fixed the repeat-boot wipe-BCB rewrite in the ABL writer: both
+  already-set branches (`0x25DDC` normal, `0x25E30` critical) now return
+  through a stub instead of rewriting `recovery\n--format_data\n`; a Unicorn
+  harness covers all four normal/critical × already/first paths, confirming
+  the already paths skip persist/recovery while the first paths still reach
+  the one-time persist/`0x1C378`/recovery path. The first unlock is still
+  destructive.
 - Fixed the v15 handoff target: the PBL dispatcher can overwrite
   `state+0x40` from the loader control block, so the phase now re-asserts
   `0x14844FD8` before rebuilding the XBL_SEC shared block. The patched
