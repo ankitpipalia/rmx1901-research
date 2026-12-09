@@ -14,6 +14,7 @@ tools/
     sahara_frames.py        Sahara 8-byte header framing
     firehose_read_xml.py    Safe <read> request build/validate, response parse
     xblsplit.py             Split an XBL image into sbl1.elf/xbl_core.elf/xbl_sec.mbn
+    c01_arb.py              Read the legacy MBNv5 ARB candidate from the leaf SW_ID
   validation/
     readback_manifest.py    Offline image size/hash manifest verifier
     preflight_geometry.py   Firehose <program> geometry/size/overlap preflight
@@ -91,6 +92,20 @@ Prints the full program-header table before writing `sbl1.elf`,
 the upstream SDM845-only XBL-Core address heuristic and adds explicit
 overrides. Verify the resulting `sbl1.elf` entry/segment table against a
 known address for your build before trusting it.
+
+### C.01 ARB candidate
+
+```bash
+python3 tools/analysis/c01_arb.py xbl_config.img
+python3 tools/analysis/c01_arb.py xbl_config.img --json
+```
+
+Reads the legacy MBNv5 hash segment (0x28-byte header), extracts the first
+DER leaf certificate, and parses the `OU=01 ... SW_ID` subject field. The
+upper 32 bits are the legacy anti-rollback image version and the lower 32
+bits are the image ID. It requires `openssl` on `PATH`. This reports the
+**image certificate** version, not a QFPROM/RPMB fuse read; confirm the
+enforced value on the device before relying on it for a downgrade.
 
 ### Readback manifest
 

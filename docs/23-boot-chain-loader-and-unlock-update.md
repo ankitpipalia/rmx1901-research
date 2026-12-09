@@ -210,6 +210,16 @@ current public unlock method appeared.
 
 ---
 
+## ARB/Q15 candidate
+
+For legacy MBNv5 images, the anti-rollback version is the upper 32 bits of
+the leaf certificate `SW_ID` (`VERSION(32) || IMAGE_ID(32)`), not an
+OEM-metadata field. The C.01 leaves report `VERSION=1` for XBL, `xbl_config`
+and ABL (`SW_ID` `0000000100000000`, `0000000100000025`,
+`000000010000001c`). That makes **ARB = 1** the candidate value; the
+QFPROM/RPMB fuse that enforces it still needs device confirmation. The
+parser is [`tools/analysis/c01_arb.py`](../tools/analysis/c01_arb.py).
+
 ## What is not claimed
 
 - No bootloader unlock, no `fastboot flashing unlock`, no orange state.

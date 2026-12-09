@@ -43,7 +43,8 @@ If a claim is not in this table, treat it as context, not a result.
 | 65 | A direct unlock write still checks `0x57C0`; the corrected build patches it to 3 | **D** | `0x1C378` check; `0x25D50` rollback at `0x25F84` |
 | 65a | Both already-set writer paths return 0 without persist/recovery, while the first paths still reach the one-time write | **E** | Unicorn harness, normal/critical × already/first: already = allocator+epilogue only; first = allocator/persist/`0x1C378`/`0x25EE8` label; no rollback |
 | 66 | The corrected v13/v15 + auto-unlock chain was tested on the device | **N** | Not run; last device serves were v9/v10 on 2026-11-22 |
-| 67 | The XBL/xbl_config cert area is an OPPO attestation chain with no ARB field | **D** | `openssl x509`/`asn1parse`: leaf `CN=OPPO 18081`, intermediate/root OPPO CAs; Q15 still open |
+| 67 | The XBL/xbl_config cert area is an OPPO attestation chain | **D** | `openssl x509`/`asn1parse`: leaf `CN=OPPO 18081`, intermediate/root OPPO CAs |
+| 68 | C.01 legacy MBNv5 leaf `SW_ID` upper 32 is `1` for XBL/xbl_config/ABL | **D** | `c01_arb.py`: XBL `0000000100000000`, xbl_config `0000000100000025`, ABL `000000010000001c`; Q15 candidate ARB = 1; fuse confirmation pending |
 
 ## Android privilege escalation
 

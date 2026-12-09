@@ -76,6 +76,7 @@ the E01–E35 totals above.
 | E43 | Browser source sweep (2026-12-09) | Any new public RMX1901 unlock/boot-chain material? | UniXNU-rmx1901 port found; no unlock method | PASS | [23](23-boot-chain-loader-and-unlock-update.md) |
 | E44 | v15 state+0x40 re-assertion | Does XBL_SEC receive a valid `shared+0x20`? | Patched v15: `0x14844FD8`; unpatched backup: 0; XBL_SEC entry observed, but ERET needs real FIFO/QFPROM (fake data panics at `0x1469DB10`) | PASS (logic-level) | [23](23-boot-chain-loader-and-unlock-update.md) |
 | E45 | Auto-unlock repeat-boot writer | Do already-set normal/critical calls skip the wipe message? | `0x25DDC`/`0x25E30` redirected to a success stub; Unicorn harness covers normal/critical × already/first; already = allocator+epilogue, first = persist/`0x1C378`/recovery | PASS (static/emulated) | [23](23-boot-chain-loader-and-unlock-update.md) |
+| E46 | C.01 legacy ARB candidate | Does the leaf `SW_ID` upper 32 resolve Q15? | XBL/xbl_config/ABL all report VERSION `1`; ARB candidate `1` | PASS (image cert; fuse pending) | [OPEN-QUESTIONS Q15](OPEN-QUESTIONS.md#q15-what-is-the-rollbackarb-value) |
 
 ## Notes
 

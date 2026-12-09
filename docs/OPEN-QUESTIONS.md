@@ -198,23 +198,29 @@ parser.
 **Blocker:** Neither tool was available on the hosts; do not flash older
 firmware without it.
 
-**2026-12-09 update (still open):** the public `arbextract` and `arbread`
-readers were checked against the `xbl-dtb` fixtures and agree there
+**2026-12-09 update — candidate ARB = 1.** The public `arbextract` and
+`arbread` readers were checked against the `xbl-dtb` fixtures and agree there
 (`ace_xbl_config_a.img` → OEM 3.0 / ARB 0; `k90pm_xbl_config_a.img` → OEM
 3.0 / ARB 1). They do **not** match C.01: its `xbl_config` hash segment is
 program header 1, flags `0x02200000`, offset `0x1000`, size `0x1a88`, with a
 0x28-byte legacy header (hash table at `+0x28`, signature size `0x100`, cert
 chain `0x1800`). The `0x02000000`/`+0x40` reader finds no segment, and
-`arbextract`'s header scan accepts a false positive and prints garbage. Q15 is
-therefore still open for C.01; use a C.01-specific parser or `secimage`, not
-the newer-layout readers.
+`arbextract`'s header scan accepts a false positive and prints garbage.
 
-The 0x1800 cert area was also parsed: it is an OPPO attestation chain (leaf
-`CN=OPPO 18081` with SW_ID/HW_ID/OEM_ID/SW_SIZE/MODEL_ID/SHA256/DEBUG/
-IN_USE_SOC_HW_VERSION OIDs, intermediate `OPPO Attestation CA`, root
-`OPPO ROOT CA`), and XBL/xbl_config carry the same chain. No ARB field is in
-the leaf subject or extensions; the ARB is likely a QFPROM/secure-boot input,
-not an image field.
+For legacy MBNv5, the ARB version is not an OEM-metadata field; Qualcomm
+documents it as the **upper 32 bits of the leaf certificate `SW_ID`**
+(`VERSION(32) || IMAGE_ID(32)`). The C.01 leaves report:
+
+| image | leaf `SW_ID` | VERSION (upper 32) | IMAGE_ID (lower 32) |
+|---|---|---|---|
+| XBL | `0000000100000000` | `1` | `0x0` |
+| `xbl_config` | `0000000100000025` | `1` | `0x25` |
+| ABL | `000000010000001c` | `1` | `0x1c` |
+
+**Q15 candidate: ARB = 1.** This is the image version encoded in the legacy
+certificate, not a direct QFPROM/RPMB fuse read. The actual fuse value still
+needs device confirmation, and the modern-layout readers do not apply. A
+C.01-specific parser is in [`tools/analysis/c01_arb.py`](../tools/analysis/c01_arb.py).
 
 ---
 
