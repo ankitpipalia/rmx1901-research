@@ -293,8 +293,10 @@ emulated: `0x13 → 0x308E28 → 0x307FD8` (frame `0x20`) → `0x308DF8` (frame
 exhaust the `0x3000` stack, and 201 loop entries reach `SP=0x1480B0B0`.
 The `0x1480B420` image pointer sits at SP after about 191 resets; the
 public katana count of 175 is SDM845-specific. This confirms the
-vulnerability condition, not a working exploit; the SDM710 finish-payload
-port remains the open work.
+vulnerability condition, not a working exploit. The existing 710 finish
+block (`segment2` + `segment3`, 0x798 bytes) validates against the C.01
+PBL targets; the remaining work is the reset landing alignment and host
+sequence.
 
 **Next probe:** Port the public katana finish payload to the C.01 PBL’s
 stack/global layout, comparing the `0x1480B420` image pointer and the
