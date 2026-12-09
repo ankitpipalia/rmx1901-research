@@ -253,8 +253,9 @@ in a position to run the modified ABL.
 
 **Offline update (2026-12-09):** the PBL dispatcher overwrites `state+0x40`
 from the loader control block; the patched v15 re-asserts `0x14844FD8`, and a
-logic-level handoff test with the transport/post-loader code stubbed now
-reaches XBL_SEC with `shared+0x20 = 0x14844FD8`. The unpatched build produces
+logic-level handoff test with the Sahara/USB transport, UFS storage and
+`0x30BC4C` stubbed now reaches XBL_SEC with `shared+0x20 = 0x14844FD8`; the
+post-loader `0x30DE40` checks run for real. The unpatched build produces
 `shared+0x20 = 0`. This resolves the handoff-target logic, not the hardware
 question; the device probe below is still required.
 

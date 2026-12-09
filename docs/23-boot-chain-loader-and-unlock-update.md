@@ -72,9 +72,10 @@ visibly initializes. `0x311290` copies `state+0x40` to `shared+0x20`, which
 XBL_SEC uses as its EL1 `ERET` target, so that overwrite could hand off with
 a zero target. The v15 phase now re-asserts `state+0x40 = 0x14844FD8` at
 `0x149FF21C` before rebuilding the shared block. A logic-level test with the
-transport/post-loader code stubbed shows `shared+0x20 = 0x14844FD8` and XBL_SEC
-entry for the patched stage-2 (`3913ebc2…`); the unpatched backup (`e7e97c37…`)
-produces `shared+0x20 = 0`.
+Sahara/USB transport, UFS storage and XBL_SEC descriptor builder stubbed shows
+`shared+0x20 = 0x14844FD8` and XBL_SEC entry for the patched stage-2
+(`3913ebc2…`); the post-loader `0x30DE40` checks run for real, and the
+unpatched backup (`e7e97c37…`) produces `shared+0x20 = 0`.
 
 This is also a regression of the earlier V8 forced-entry build: V8 wrote the
 served entry into `state+0x40` but handed off to SBL1 at EL3, which crashed.
