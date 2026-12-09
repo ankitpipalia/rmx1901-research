@@ -32,8 +32,8 @@
   `tools/analysis/c01_arb.py`.
 - Established the offline XBL_SEC limit: entry is reached, but the `ERET`
   is not observable; faking the early QFPROM read at `0x146A08E0` leads to a panic
-  at `0x1469DB10` after a `0x55AA`/`0xFFF` integrity check. The loop loads
-  `x10=0x791000`; real device QFPROM data is required.
+  at `0x1469DB10` after a `0x55AA`/`0xFFF` integrity check. The helper `0x146A0868` reads a 2-byte QFPROM row at `0x791000` for the
+  `0x1469DB64` check; stock cert hashes fail, so the row is device-specific.
 - Emulated the C.01 PBL `0x13` recursion: `0x60` of stack per reset, 128
   resets exhaust the `0x3000` stack, and 201 loop entries reach
   `SP=0x1480B0B0`. This confirms the CVE-2021-30327 condition, not a working

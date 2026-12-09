@@ -218,9 +218,12 @@ documents it as the **upper 32 bits of the leaf certificate `SW_ID`**
 | ABL | `000000010000001c` | `1` | `0x1c` |
 
 **Q15 candidate: ARB = 1.** This is the image version encoded in the legacy
-certificate, not a direct QFPROM/RPMB fuse read. The actual fuse value still
-needs device confirmation, and the modern-layout readers do not apply. A
-C.01-specific parser is in [`tools/analysis/c01_arb.py`](../tools/analysis/c01_arb.py).
+certificate, not a direct QFPROM/RPMB fuse read. The extracted stock OTA
+`PCGM00_11_OTA_2130` `xbl_config` also reports `SW_ID 0000000100000025`
+(VERSION 1), corroborating the candidate across two stock builds. The actual
+fuse value still needs device confirmation, and the modern-layout readers do
+not apply. A C.01-specific parser is in
+[`tools/analysis/c01_arb.py`](../tools/analysis/c01_arb.py).
 
 ---
 
@@ -264,11 +267,12 @@ logic-level handoff test with the Sahara/USB transport, UFS storage and
 post-loader `0x30DE40` checks run for real. An unstubbed `0x30BC4C` reaches
 its `pbl_auth.c` check at `0x30BFC4` and fails there (status `0xA0110`)
 without the device’s XBL_SEC auth/QFPROM state. XBL_SEC entry is observed,
-but its `ERET` at `0x1469C13C` is not: faking the early FIFO at
-`0x146A08E0` (QFPROM `0x791000`, 8 bytes) lets it proceed, then it panics at `0x1469DB10` after a
-`0x55AA`/`0xFFF` integrity check. The unpatched build produces
-`shared+0x20 = 0`. This resolves the handoff-target logic, not the hardware
-question; the device probe below is still required.
+but its `ERET` at `0x1469C13C` is not: the helper `0x146A0868` reads a
+2-byte QFPROM row at `0x791000` for the `0x1469DB64` check, and fake data
+(including stock certificate SHA-256/public-key candidates) reaches the
+`0x1469DB10` panic. The 2-byte row is a device-specific fuse/OTP value. The
+unpatched build produces `shared+0x20 = 0`. This resolves the handoff-target
+logic, not the hardware question; the device probe below is still required.
 
 **Next probe:** Cold EDL serve of `segment1_v15_boot.bin` plus the
 `unlock_force` carrier; capture the post-`DONE` state; read the staged
